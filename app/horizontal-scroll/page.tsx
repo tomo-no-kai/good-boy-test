@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useCallback, useEffect, useRef, useState } from "react";
 import GameMenu from "../_components/GameMenu";
+import DialogueBox from "../_components/DialogueBox";
 import {
   startHorizontalScrollGame,
   type Direction,
@@ -15,6 +16,11 @@ export default function HorizontalScrollPage() {
   const gameRef = useRef<HorizontalScrollGame | null>(null);
   const [showEnding, setShowEnding] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
+  const [dialogue, setDialogue] = useState<{
+    characterName: string;
+    text: string;
+    opacity: number;
+  } | null>(null);
   const closeMenu = useCallback(() => setMenuOpen(false), []);
 
   // ページを開いたらゲームを始め、離れたら止める
@@ -25,6 +31,7 @@ export default function HorizontalScrollPage() {
     const game = startHorizontalScrollGame({
       canvas,
       onEnding: () => setShowEnding(true),
+      onDialogue: setDialogue,
     });
     gameRef.current = game;
 
@@ -104,6 +111,14 @@ export default function HorizontalScrollPage() {
               クリア
             </Link>
           </section>
+        )}
+
+        {dialogue && !showEnding && (
+          <DialogueBox
+            characterName={dialogue.characterName}
+            text={dialogue.text}
+            opacity={dialogue.opacity}
+          />
         )}
       </main>
 

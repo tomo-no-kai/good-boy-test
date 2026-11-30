@@ -1,0 +1,97 @@
+.dialogueBox {
+  position: absolute;
+  z-index: 2;
+  left: 50%;
+  bottom: 5%;
+  width: min(48%, 920px);
+  min-height: 144px;
+  padding: 35px 9% 25px;
+  transform: translateX(-50%);
+  border: 0;
+  border-radius: 30px;
+  color: #f4f1ea;
+  background: transparent;
+  pointer-events: none;
+  transition: opacity 160ms ease-out;
+  font-family: "Yu Mincho", "Hiragino Mincho ProN", "Noto Serif JP", serif;
+  isolation: isolate;
+}
+
+.dialogueBox::before {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  border-radius: 30px;
+  background: rgba(0, 0, 0, 0.59);
+  content: "";
+  filter: blur(25.049999237060547px);
+}
+
+.characterName {
+  position: absolute;
+  top: 18%;
+  left: 12%;
+  font-size: clamp(14px, 1.2cqw, 20px);
+  line-height: 1.2;
+}
+
+.nameRule {
+  position: absolute;
+  top: calc(18% + 27px);
+  left: 9%;
+  width: clamp(44px, 4.2cqw, 78px);
+  height: 1px;
+  background: rgba(245, 242, 235, 0.88);
+}
+
+.nameRule::before,
+.nameRule::after {
+  position: absolute;
+  top: 50%;
+  width: 4px;
+  height: 4px;
+  transform: translateY(-50%) rotate(45deg);
+  background: rgba(245, 242, 235, 0.95);
+  content: "";
+}
+
+.nameRule::before {
+  left: 0;
+}
+
+.nameRule::after {
+  right: 0;
+}
+
+.dialogueText {
+  display: grid;
+  min-height: 86px;
+  place-items: center;
+  font-size: clamp(18px, 1.7cqw, 29px);
+  line-height: 1.5;
+  text-align: center;
+}
+
+@container (max-width: 700px) {
+  .dialogueBox {
+    bottom: 4%;
+    width: 68%;
+    min-height: 110px;
+    padding: 28px 6% 18px;
+    border-radius: 30px;
+  }
+
+  .characterName {
+    top: 16%;
+    left: 10%;
+  }
+
+  .nameRule {
+    top: calc(16% + 24px);
+    left: 8%;
+  }
+
+  .dialogueText {
+    min-height: 70px;
+  }
+}
